@@ -1,2 +1,6 @@
+Portafolio_NicolasP\controller\CategoriaController.class
 Portafolio_NicolasP\ProjectConfig.class
+Portafolio_NicolasP\repository\CategoriaRepository.class
+Portafolio_NicolasP\service\CategoriaService.class
+Portafolio_NicolasP\domain\Categoria.class
 Portafolio_NicolasP\PortafolioApplication.class
