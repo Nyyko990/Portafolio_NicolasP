@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
-    <head th:replace="~{general/plantilla :: head}"/>
+    <head th:replace="~{general/fragmentos :: head}"/>
 
     <body>
         <!-- fragmento 1 para Agregar categoria en ventana modal -->
@@ -73,7 +73,7 @@
                                         <tr th:each="c : ${categorias}">
                                             <td>[[${c.idCategoria}]]</td>
                                             <td>[[${c.descripcion}]]</td>
-                                            <td><img th:src="@{${c.rutaImagen}}" alt="noData" height="75"/></td>
+                                            <td><img th:if="${c.rutaImagen != null}" th:src="@{${c.rutaImagen}}" alt="noData" height="75"/></td>
                                             <td th:text="${c.activo} ? 'Activa':'Inactiva'"></td>
                                             <td>
                                                 <button type="button" class="btn btn-danger"
@@ -141,7 +141,7 @@
                                             <label for="imagen">[[#{categoria.imagen}]]</label>
                                             <input class="form-control" type="file" name="imagenFile"
                                                    onchange="mostrarImagen(this);" />
-                                            <img id="blah" th:src="@{${categoria.rutaImagen}}" alt="your image" height="200"/>
+                                            <img id="blah" th:src="${categoria.rutaImagen != null} ? @{${categoria.rutaImagen}} : '#'" alt="your image" height="200"/>
                                         </div>
                                     </div>
                                 </div>
