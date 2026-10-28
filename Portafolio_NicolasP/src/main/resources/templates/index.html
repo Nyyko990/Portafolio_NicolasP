@@ -5,6 +5,8 @@
     <head th:replace="~{general/fragmentos :: head}"/>
     <body>
         <header th:replace="~{general/fragmentos :: header}"/>
+        <section th:replace="~{consultas/fragmentos :: tabs}"></section>
+        <section th:replace="~{consultas/fragmentos :: tarjetas(true)}"></section>
 
         <footer th:replace="~{general/fragmentos :: footer}"/>
     </body>

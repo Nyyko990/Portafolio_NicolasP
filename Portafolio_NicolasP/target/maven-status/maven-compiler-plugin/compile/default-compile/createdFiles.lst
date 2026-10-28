@@ -1,6 +1,7 @@
 Portafolio_NicolasP\domain\Producto.class
 Portafolio_NicolasP\controller\CategoriaController.class
 Portafolio_NicolasP\controller\ProductoController.class
+Portafolio_NicolasP\controller\IndexController.class
 Portafolio_NicolasP\WebConfig.class
 Portafolio_NicolasP\ProjectConfig.class
 Portafolio_NicolasP\service\ProductoService.class
