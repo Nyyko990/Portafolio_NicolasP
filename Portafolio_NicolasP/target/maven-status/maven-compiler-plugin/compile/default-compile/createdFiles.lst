@@ -7,6 +7,7 @@ Portafolio_NicolasP\ProjectConfig.class
 Portafolio_NicolasP\service\ProductoService.class
 Portafolio_NicolasP\repository\CategoriaRepository.class
 Portafolio_NicolasP\service\FirebaseStorageService.class
+Portafolio_NicolasP\controller\ConsultaController.class
 Portafolio_NicolasP\repository\ProductoRepository.class
 Portafolio_NicolasP\service\CategoriaService.class
 Portafolio_NicolasP\domain\Categoria.class

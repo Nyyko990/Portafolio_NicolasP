@@ -20,7 +20,7 @@ import lombok.ToString;
 @Table(name = "categoria")
 public class Categoria implements Serializable {
 
-    // Se recomienda añadir un serialVersionUID
+    //Se recomienda añadir un serialVersionUID
     private static final long serialVersionUID = 1L;
 
     @Id
