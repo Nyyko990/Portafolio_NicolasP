@@ -16,3 +16,4 @@ http://localhost:8080
 - **Semana 10** - autenticación con tablas (UserDetailsService, BCrypt) y autorización mediante roles
 - **Semana 11** - CRUD de usuarios con Spring Mail
 - **Semana 12** - carrito de compras con Factura y Venta
+- **Semana 13** - CRUD de constantes y roles (relación usuario_rol) e integración con PayPal
