@@ -1,3 +1,35 @@
+//Agrega un producto al carrito (cantidad = 1), el formulario trae el idProducto y la ruta en su action
+function addCart(formulario) {
+    //Se obtienen el id del producto y la ruta
+    var idProducto = $(formulario).find('input[name="idProducto"]').val();
+    var ruta = $(formulario).attr('action') || '/carrito/agregar';
+
+    //Token CSRF requerido por Spring Security en las peticiones POST
+    var csrfToken = $("meta[name='_csrf']").attr("content");
+    var csrfHeader = $("meta[name='_csrf_header']").attr("content");
+
+    $.ajax({
+        url: ruta,
+        type: 'POST',
+        data: {
+            idProducto: idProducto
+        },
+        beforeSend: function (xhr) {
+            if (csrfHeader && csrfToken) {
+                xhr.setRequestHeader(csrfHeader, csrfToken);
+            }
+        },
+        success: function (response) {
+            //Actualiza el fragmento del carrito en el menú
+            $("#resultBlock").html(response);
+        },
+        error: function (xhr, status, error) {
+            var mensaje = xhr.responseText || 'Error en la conexión.';
+            alert("Error al agregar producto: " + mensaje);
+        }
+    });
+}
+
 // funcion para hacer un preview de una imagen 
 function mostrarImagen(input) {
     if (input.files && input.files[0]) {

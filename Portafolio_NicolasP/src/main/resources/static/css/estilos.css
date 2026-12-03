@@ -1,9 +1,10 @@
-body {
+/* Reglas de las páginas estáticas iniciales (ejemplo2, iframes, multimedia), solo aplican con body class="legacy" */
+body.legacy {
     background-color: bisque;
     font-family: serif;
 }
 
-header {
+body.legacy header {
     position: fixed;
     background-color: #6666FF;
     top: 0;
@@ -13,7 +14,7 @@ header {
     padding: 10px;
 }
 
-aside {
+body.legacy aside {
     position: fixed;  
     background-color: #99FF99;
     top: 110px;
@@ -22,7 +23,7 @@ aside {
     bottom: 20px;
     padding: 10px;
 }
-section {
+body.legacy section {
     position: fixed;  
     background-color: #dd8295;
     top: 110px;
@@ -32,7 +33,7 @@ section {
     padding: 10px;
     overflow-y: scroll;
 }
-footer {
+body.legacy footer {
     position: fixed;  
     background-color: black;
     color: white;    
@@ -43,46 +44,80 @@ footer {
     text-align: center;
 }
 
-nav {
+body.legacy nav {
    display: flex;
    justify-content: space-between;
    margin: 0 10px;
 }
 
-.logo {
+body.legacy .logo {
     font-size: 30px;
     font-weight: bold;
     font-family: cursive;
     line-height: 90px;
 }
 
-.nav-link {
+body.legacy .nav-link {
     text-decoration: none;
     color: white;
 }
 
-.nav-menu {
+body.legacy .nav-menu {
     list-style: none;
     display: flex;
     margin-right: 40px;
 }
 
-.nav-menu-item {
+body.legacy .nav-menu-item {
     font-size: 22px;
     margin: 0 10px;
     line-height: 90px;
 }
 
-.menu-item {
+body.legacy .menu-item {
     padding: 5px;
     background-color: green;
     border-radius: 10px;
 }
 
-.menu-item:hover {
+body.legacy .menu-item:hover {
     background-color: black;
 }
 
+/* Semana 12: carrito de compras */
+.card {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    z-index: 1;
+}
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
 
+@media print {
+    /* 1. La regla principal: fija la cabecera en cada página */
+    thead {
+        display: table-header-group;
+    }
 
+    /* 2. Regla de compatibilidad (opcional pero recomendada) */
+    tr {
+        page-break-inside: avoid;
+    }
+    
+    /* 3. Asegura que la tabla no tenga márgenes extraños que rompan el thead */
+    table {
+        margin: 0 !important;
+    }
+    
+    /* [Opcional] Si está usando Bootstrap/cards para la tabla, elimine los bordes*/
+    .card, .card-body {
+        border: none !important;
+        box-shadow: none !important;
+    }
 
+    /* Oculta elementos de navegación, como se explicó antes */
+    .d-print-none, .navbar, .footer {
+        display: none !important;
+    }
+}

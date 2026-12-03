@@ -43,9 +43,13 @@
                                 <span th:if="${p.existencias > 0}" class="badge text-bg-success ms-2" th:text="${p.existencias} + ' unidades'"></span>
                                 <span th:unless="${p.existencias > 0}" class="badge text-bg-danger ms-2">Agotado</span>
                             </div>
-                            <button th:if="${mostrarCarrito}" type="button" class="btn btn-sm btn-primary" th:disabled="${p.existencias == 0}">
-                                <i class="fas fa-cart-plus"></i>
-                            </button>
+                            <form th:if="${mostrarCarrito}" th:action="@{/carrito/agregar}" method="post"
+                                  onsubmit="addCart(this); return false;">
+                                <input type="hidden" name="idProducto" th:value="${p.idProducto}"/>
+                                <button type="submit" class="btn btn-sm btn-primary" th:disabled="${p.existencias == 0}">
+                                    <i class="fas fa-cart-plus"></i>
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </div>
