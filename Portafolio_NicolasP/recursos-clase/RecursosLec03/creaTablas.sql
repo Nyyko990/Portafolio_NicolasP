@@ -234,7 +234,7 @@ INSERT INTO ruta (ruta, id_rol) VALUES
 ('/usuario/**', 1),
 ('/constante/**', 1),
 ('/role/**', 1),
-('/usuario_role/**', 1),
+('/usuario_rol/**', 1),
 ('/ruta/**', 1),
 ('/producto/listado', 2),
 ('/categoria/listado', 2),

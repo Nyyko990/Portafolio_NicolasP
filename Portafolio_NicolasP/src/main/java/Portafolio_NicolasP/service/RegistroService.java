@@ -17,11 +17,14 @@ public class RegistroService {
     private final CorreoService correoService;
     private final UsuarioService usuarioService;
     private final MessageSource messageSource;
+    private final ConstanteService constanteService;
 
-    public RegistroService(CorreoService correoService, UsuarioService usuarioService, MessageSource messageSource) {
+    public RegistroService(CorreoService correoService, UsuarioService usuarioService,
+            MessageSource messageSource, ConstanteService constanteService) {
         this.correoService = correoService;
         this.usuarioService = usuarioService;
         this.messageSource = messageSource;
+        this.constanteService = constanteService;
     }
 
     //Este método se usa en el enlace del correo enviado...
@@ -88,20 +91,27 @@ public class RegistroService {
         return clave;
     }
 
-    //Ojo cómo le lee una informacion del application.properties
+    //Ojo cómo le lee una informacion del application.properties (se usa si no existe la constante)
     @Value("${servidor.http}")
-    private String servidor;
+    private String servidorPropiedad;
+
+    //El nombre del servidor se toma de la tabla constante (atributo servidor.http), se consulta al enviar para reflejar los cambios
+    private String getServidor() {
+        return constanteService.findByAtributo("servidor.http")
+                .map(constante -> constante.getValor())
+                .orElse(servidorPropiedad);
+    }
 
     private void enviaCorreoActivar(Usuario usuario, String clave) throws MessagingException {
         String mensaje = messageSource.getMessage("registro.correo.activar", null, Locale.getDefault());
-        mensaje = String.format(mensaje, usuario.getNombre(), usuario.getApellidos(), servidor, usuario.getUsername(), clave);
+        mensaje = String.format(mensaje, usuario.getNombre(), usuario.getApellidos(), getServidor(), usuario.getUsername(), clave);
         String asunto = messageSource.getMessage("registro.mensaje.activacion", null, Locale.getDefault());
         correoService.enviarCorreoHtml(usuario.getCorreo(), asunto, mensaje);
     }
 
     private void enviaCorreoRecordar(Usuario usuario, String clave) throws MessagingException {
         String mensaje = messageSource.getMessage("registro.correo.recordar", null, Locale.getDefault());
-        mensaje = String.format(mensaje, usuario.getNombre(), usuario.getApellidos(), servidor, usuario.getUsername(), clave);
+        mensaje = String.format(mensaje, usuario.getNombre(), usuario.getApellidos(), getServidor(), usuario.getUsername(), clave);
         String asunto = messageSource.getMessage("registro.mensaje.recordar", null, Locale.getDefault());
         correoService.enviarCorreoHtml(usuario.getCorreo(), asunto, mensaje);
     }

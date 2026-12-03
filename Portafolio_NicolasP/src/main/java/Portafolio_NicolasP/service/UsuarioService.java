@@ -5,6 +5,7 @@ import Portafolio_NicolasP.domain.Usuario;
 import Portafolio_NicolasP.repository.RolRepository;
 import Portafolio_NicolasP.repository.UsuarioRepository;
 import java.io.IOException;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -47,6 +48,14 @@ public class UsuarioService {
     @Transactional(readOnly = true)
     public Optional<Usuario> getUsuarioPorUsername(String username) {
         return usuarioRepository.findByUsername(username);
+    }
+
+    //Carga el usuario con sus roles inicializados para poder usarlos fuera de la transacción
+    @Transactional(readOnly = true)
+    public Optional<Usuario> getUsuarioPorUsernameConRoles(String username) {
+        Optional<Usuario> usuarioOpt = usuarioRepository.findByUsername(username);
+        usuarioOpt.ifPresent(usuario -> usuario.getRoles().size());
+        return usuarioOpt;
     }
 
     @Transactional(readOnly = true)
@@ -97,13 +106,19 @@ public class UsuarioService {
                 Usuario usuarioExistente = usuarioRepository.findById(usuario.getIdUsuario())
                         .orElseThrow(() -> new IllegalArgumentException("Usuario a modificar no encontrado."));
 
-                // Asignamos la contraseña existente al objeto "usuario" antes de guardarlo.                
-                usuario.setPassword(encriptaClave?passwordEncoder.encode(usuarioExistente.getPassword()):usuarioExistente.getPassword());
+                // Se conserva el hash existente tal cual, no se vuelve a encriptar (si no, la clave quedaría inservible).
+                usuario.setPassword(usuarioExistente.getPassword());
             } else {
                 // El campo de password NO está vacío (se desea actualizar).
                 // Se encripta y se guarda la nueva contraseña.
                 usuario.setPassword(encriptaClave?passwordEncoder.encode(usuario.getPassword()):usuario.getPassword());                
             }
+        }
+        //El formulario no trae los roles: al modificar un usuario se conservan los que ya tiene
+        if (usuario.getIdUsuario() != null && (usuario.getRoles() == null || usuario.getRoles().isEmpty())) {
+            final Usuario usuarioForm = usuario;
+            usuarioRepository.findById(usuario.getIdUsuario())
+                    .ifPresent(existente -> usuarioForm.setRoles(new HashSet<>(existente.getRoles())));
         }
         usuario = usuarioRepository.save(usuario);
         if (imagenFile != null && !imagenFile.isEmpty()) { //Si no está vacío... pasaron una imagen...            
@@ -151,6 +166,28 @@ public class UsuarioService {
         }
         Rol rol = rolOpt.get();
         usuario.getRoles().add(rol);
+        return usuarioRepository.save(usuario);
+    }
+
+    //Sección para gestionar los roles de los usuarios
+
+    @Transactional(readOnly = true)
+    public List<String> getRolesNombres() {
+        //Retorna el nombre de cada rol existente
+        return rolRepository.findAll().stream()
+                .map(Rol::getRol)
+                .toList();
+    }
+
+    @Transactional
+    public Usuario eliminarRol(String username, Integer idRol) {
+        Optional<Usuario> usuarioOpt = usuarioRepository.findByUsername(username);
+        if (usuarioOpt.isEmpty()) {
+            throw new RuntimeException("Usuario no encontrado: " + username);
+        }
+        Usuario usuario = usuarioOpt.get();
+        //Se mantienen solo los roles que no coinciden con idRol
+        usuario.getRoles().removeIf(rol -> rol.getIdRol().equals(idRol));
         return usuarioRepository.save(usuario);
     }
 }
